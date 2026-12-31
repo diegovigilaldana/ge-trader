@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GE Trader</title>
+<meta name="description" content="Grand Exchange prices compared with where each item usually trades.">
+<meta name="theme-color" content="#1b1a18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GE Trader">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://prices.runescape.wiki">
+<link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="lay">
+<main id="main">
+<div class="brand">GE Trader</div>
+<h1 id="name">&nbsp;</h1>
+<div id="now" class="now">&nbsp;</div>
+<p id="phrase" class="phrase" role="status">Getting prices from the OSRS Wiki</p>
+<div class="chart" id="chart">
+<div id="band" class="band"></div>
+<svg id="svg" role="img" aria-label="Price over the last 90 days" viewBox="0 0 1000 360" preserveAspectRatio="none"><path id="line" pathLength="1" d="M0 180H1000"/></svg>
+<i id="cross"></i><i id="dot"></i><output id="tip"></output>
+</div>
+<dl class="nums">
+<div><dt>Sell at</dt><dd id="hi">&nbsp;</dd></div>
+<div><dt>Profit each, after tax</dt><dd id="keep">&nbsp;</dd></div>
+<div><dt id="limL">Profit on a full limit</dt><dd id="total">&nbsp;</dd></div>
+</dl>
+<p class="how">The shaded range is where it traded on 8 of every 10 days in the last 90. Profit assumes you buy at the price above and sell at the top of that range. It can take days, or never happen. <span id="stamp"></span></p>
+</main>
+<aside>
+<label class="vh" for="q">Find an item</label>
+<input id="q" type="search" placeholder="Find any item" autocomplete="off" spellcheck="false">
+<div id="list"></div>
+<div id="found"></div>
+</aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

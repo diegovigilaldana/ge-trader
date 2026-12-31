@@ -1,0 +1,44 @@
+@font-face{font-family:"Hanken Grotesk";src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#1b1a18;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:400 16px/1.4 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid #ffee32;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lay{display:flex;min-height:100vh;min-height:100dvh}
+main{flex:1;min-width:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 34px) 0 32px 48px;overflow:hidden}
+.brand{font-weight:700;color:#ffee32;font-size:18px}
+h1{margin:clamp(24px,5vh,56px) 24px 0 0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.now{font-size:clamp(46px,9vw,124px);font-weight:700;letter-spacing:-.05em;line-height:1.02;margin-left:-.04em;white-space:nowrap;transition:color .7s}
+.phrase{margin:10px 24px 0 0;font-size:19px;color:#c9c3b8}
+.chart{position:relative;flex:1 1 300px;min-height:260px;max-height:480px;margin:22px 0 26px;touch-action:pan-y}
+.chart svg{position:absolute;left:-48px;top:0;width:calc(94% + 48px);height:100%;overflow:visible}
+#line{fill:none;stroke:#ffee32;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#line.in{stroke-dasharray:1;animation:draw 1.5s cubic-bezier(.3,.7,.2,1)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.band{position:absolute;left:-48px;right:0;background:#282620}
+#dot{position:absolute;left:94%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ffee32;box-shadow:0 0 0 5px #1b1a18}
+#cross{position:absolute;top:0;bottom:0;width:1px;background:#8b867d;opacity:0;transition:opacity .2s}
+#tip{position:absolute;top:-6px;padding:6px 12px;border-radius:8px;background:#fff;color:#1b1a18;font-weight:600;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.scrub #cross,.scrub #tip{opacity:1}
+.nums{display:flex;flex-wrap:wrap;gap:16px 56px;margin:0 24px 0 0}
+dt{color:#c9c3b8}dd{margin:0;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.2;transition:color .7s}
+.how{margin:22px 24px 0 0;max-width:44em;color:#a9a39a;font-size:15px}
+aside{width:420px;flex:none;padding:calc(env(safe-area-inset-top) + 26px) 22px 32px;max-height:100vh;overflow-y:auto;position:sticky;top:0;scrollbar-width:thin;scrollbar-color:#4a463f transparent}
+#q{width:100%;height:48px;border:0;border-radius:10px;background:#2a2825;padding:0 16px;margin-bottom:10px;font-size:16px}
+#q::placeholder{color:#a9a39a;opacity:1}
+#list{position:relative}
+.row{position:absolute;left:0;right:0;top:0;display:flex;height:46px;border-radius:10px;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
+.row:hover{background:#2a2825}.row.on{background:#37332d}
+.row .go{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 64px 58px;gap:12px;align-items:center;border:0;background:none;padding:0 14px;border-radius:10px;text-align:left;font-weight:500}
+.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row svg{width:64px;height:24px;overflow:visible}.row path{fill:none;stroke:#a9a39a;stroke-width:1.6;vector-effect:non-scaling-stroke;transition:stroke .3s}
+.row.on path{stroke:#ffee32}
+.row .p{text-align:right;font-weight:700}
+#found button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:46px;align-items:center;border:0;border-radius:10px;background:none;padding:0 14px;text-align:left;font-weight:500}
+#found button:hover{background:#2a2825}#found button span:last-child{color:#ffee32;font-weight:600;white-space:nowrap}
+#found p{margin:14px;color:#a9a39a}
+.drop{border:0;background:none;padding:10px 0;color:#c9c3b8;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.drop:hover{color:#fff}
+@media(max-width:900px){.lay{display:block}main{padding-left:22px}.chart{height:260px;margin-top:18px}.chart svg,.band{left:-22px}.chart svg{width:calc(94% + 22px)}.nums{gap:14px 32px}dd{font-size:28px}aside{width:auto;position:static;max-height:none;padding:20px 8px 60px}#q{margin:0 0 10px}h1{font-size:23px;margin-top:22px}.phrase{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
